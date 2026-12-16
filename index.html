@@ -3,13 +3,33 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
   <title>SIKUAT-1471</title>
+  <meta name="description" content="Sistem Informasi Administrasi Terpadu — BPS Kota Pekanbaru">
 
-  <link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAIvElEQVRYw+2VeZBU1RnFz3ff0ut09+wMM8oykGGGEXAJIlFZDIKyKoIgURCJJFGjMaaSIFZZQipGE0UxDpaWEjRCKiJITBRMDOqwDQOMENkns8Js3T3T3dP9ut9yv/xBiTUFikb/S85ft+rVPef3nXvrPuB/XfRNmFzCjIPVG/BJ8TDyGDH0llRABXh4sOCbB6iNtKH8T9PhePM0keoqJseqIGmXg3gAscwBQwWRARKnWXV9zKqnxswpa1EyMSew4M3/HiC+dgosf39yh/9VRJYxAeBxkE4JWFoEjqiQcQHpMHOWSXqJJXRDZ/NyYgYr2gap+arUWFNT77C5yJ25+ssDJF6dhuRlS8j/4a8uFo45Q0irQiWnWcDcTapzbJv3lvhPPT93h4WnkFR7sBD2cF2xKgs4tXZn/Y0hk/EQsRzNQq1hV+AekezcZwy5Edkzq74YIPz2/XA3VYMVPaA46cmqzFQk1eCRqtTsI09l5rkshUpV3amEiyrgEqWsi/6sU4hVaIpKR0MqTx6b3N1c1bWyQLF7lwlp3iOEskvxZs99Y8meSF5nIljoVnrV8079yiQcmLqKLn1h7FDVSU9oFzmRHxX+pvnoQdfN3QkxQnrT/R1dzTKhCAGCTjYkqwALQBAUKTfWt/uaC/pdgePJ4Z1hX/6K3OSp3gbfsG990H/uvbKuJz4ii4/m6+KDcxqIrZsK1ryKkmi/VHVSF71sTTm+Mn/pfQErfUf3hxFPwh1CjjuFgZ5OHuprxcjgv1FvFWNd/EYgTyc1pEaz3XKR4hIdGaYKKTGKHSr3aUr22EDKN46PNkdF8Ce1A759PLc9LPs0EH3jLliqT9V7Tg6HolNb9pXvrGiZv1xIY6lLM+GyUjyLd+BOeoeG6qcoSCk4pPBd8eWwLSJNJcCBN5ai1TIp8+FAqMRHCj3ivasKvduebLxntjd6eIpNuoFDQnp+UIOzAPFD62HlDBHuuj8WHXFX9r4+YFmm7lhbviONWTrZkFkOjy1twSN1L1IJYqbU1ePCoX2buify++GRC0RIahy3YXdbbmK4VZU3uXT6c74H1XXfQ9R4+jsMoZfa7NzkuDQXpAMAEJ8C+IKEHPce8YR2q71EX1bUkJCppp4EE5kepFOAjCM1KoAjQy9ByvC+DsU3EQM8ixc3P9gVNz0a9WTSojNTo8Uyv/SZmesGIHmnu9d4a//CnRGigUwkACESIIqDlBSLM7OfbeDiXVMBkFeAx7uFs/tghxHNc1PSzJj7nKQ1mL1phAM2rb3mehyJlgfKx5amF60aUaI5mSulUDaoUmzwsFPdssKMXvtblT96cCQAQPkF0H76BGj9JLDiymGIRlsPRIjlZw2UbYwjqLFmMs03mU63mu6GHK+Gdqs741HMVZqSaU7H0mT3pjmsmthREpzxXiRSNeO6hmJi11I/0neQYb61bt7+CNHl/NHPRva52O7ty+Ha0giwHAYhtvs69hp2cOAZgOnvduBYrx8dpjbdZpFboqeri3UTtbMLUOJlnDgwZadXyTygktmSSliUjFmwzITalWpb4C+sfu6RH79S3Fpl2+se3Y6Jly4875uixpuQnDe6ECSKpdC3ZLIGInfOy2cAamJZKHKnL7KYbhPgzQ0Zr3NyTgAAsPOuyZgwfj2qKmdt9mnmHS6RrrUzDmIxQiZjImWGL+uIn3rt8dqqhUa8W1lTd9854d2bfgjFiICkOZ5Be09es+aw7et39rvoSHiQkmKBwxRdlNt8tFjP9DH45+1z8NLpDSy0lu0hF8/xKOYrkHYmllCQShNLGe+Xsdqfro/X3vZa22qsPbC4z36t4wAcT24+GBWseV4duvNeDi3e+hnAoFCqwGQxUxDveKarVFZVhs+Z4tU587F3wcPwqrHGoMt1r0+xH9aR6UmkBcUNhQVSIeLu5QvyvluatBs++4G9fD0cXz+FgQkQ6lYlHW9tvWJpH2+RcMQoCRqgETf6hIOry4ae9xyJCG/PfRhldn1qcGHxqku6OlfkGL1W0hKUsQRUModIpK+yZOxM9W/ejaxD20C2MVyq3s53b3i36fCij/X0kPl974cpxTAG+QTBlriwnpj3PA4uHO2EYtYfdg3T5lSPCYwxnDOIzFIADCNyGOHcCmjvP1ZktB/n+3MeD1/UQcrsJ8Pme8v8fRuQDJ9keG0WJUlHQdqouyBEqGAAnn/rQGTMsejByoYIoFiwWTSrpO3VyA+Xm1HCNaLadzUmu5/NPZH2I08mWmbNcGFSSagvgCC0M0iYLCbdkhdWx2wdfEGAgL8Hv35jiVLgdbIGdiahMZsKtGfv9v/+qOmUQawfjMEby4uWNI6+JuGosbIs65NN4RBvnpJ/jpfQyakVxKcsppv/Hsu+ri6RhenvdH4hgNtoRWbf7oGa375SeMEE/blsPa/qzlP/4Jc6VvmLA3Ja2hE3A7y/3vAd+Lhb490zQuf1EjcEOg9rkOsdpuy4rT5V6EqPu72wg8Zu6T7vhvgL0+E6dASKkppr+XkQu9UXjUH86GMNW/Rt0e9P68yIZaakbAFeZ7I4OTXYjk9uCX3uMJSz3oBOsl+P1J+3WNykELd5hFwTVO0NZV6jYW8sYB2YsBWD+k0DAKRXjwKEOliLdv41Znvrbxv60urd2phyYrsSzPUK5MZBau+JLunmxluDFzxOeuj9GqxpGwGvsAt6WXvAYmWRBBUpxG2a4D0KeL8gbiIgDkDVNTXS2DFyPJvOtTPz1tfsUCovVtneI5j/VqQaJ5OsyuZbAxcMPgvw6WLghm54yVZOO77yDNQpDuhqBpUSEAQgiGAClJwiara/aSwOHKJRz0z0v55SMsnTXcIXvwLtqJ1X9KWDzwH4VMv/sgsr28egLNCtRaUrYEP4GaQDcPKUdHq3Mn98wOo6Kpze/T0lU5E37ndfOfQLAT5PqQ+XAdL0cLI1T0ZrW5E9krOmbfxa4V8N4NhmEAliywBIsLdiztcO/78A4D9LcymNqltCxQAAAABJRU5ErkJggg==" />
-  <link rel="shortcut icon" type="image/png" href="data:image/png;base64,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" />
+  <!-- 1. Pre-warm koneksi Google Apps Script & Google Login sejak milidetik ke-0 -->
+  <link rel="dns-prefetch" href="https://script.google.com">
+  <link rel="dns-prefetch" href="https://script.googleusercontent.com">
+  <link rel="dns-prefetch" href="https://accounts.google.com">
+  <link rel="dns-prefetch" href="https://ssl.gstatic.com">
+  <link rel="preconnect" href="https://script.google.com" crossorigin>
+  <link rel="preconnect" href="https://script.googleusercontent.com" crossorigin>
+  <link rel="preconnect" href="https://accounts.google.com" crossorigin>
+
+  <link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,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">
+  <link rel="shortcut icon" type="image/png" href="data:image/png;base64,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">
 
   <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --border: #e2e8f0;
+      --navy: #0f2942;
+      --navy-hover: #163a5c;
+      --accent: #0f766e;
+      --text: #0f172a;
+      --muted: #475569;
+    }
+
     * {
       box-sizing: border-box;
     }
@@ -21,29 +41,352 @@
       margin: 0;
       padding: 0;
       overflow: hidden;
-      background: #ffffff;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
     }
 
-    iframe {
+    .boot-shell {
+      position: fixed;
+      inset: 0;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: var(--bg);
+      transition: opacity 220ms cubic-bezier(0.16, 1, 0.3, 1), visibility 220ms;
+    }
+
+    .boot-shell.is-hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .portal-card {
+      width: 100%;
+      max-width: 440px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px 26px;
+      box-shadow: 0 10px 30px rgba(15, 41, 66, 0.06);
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .brand-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      background: #eff6ff;
+      border: 1px solid #dbeafe;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .brand-icon img {
+      width: 28px;
+      height: 28px;
       display: block;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--navy);
+      line-height: 1.2;
+    }
+
+    .brand-meta {
+      margin: 3px 0 0;
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.35;
+    }
+
+    .status-box {
+      padding: 14px 16px;
+      border-radius: 10px;
+      background: #f1f5f9;
+      margin-bottom: 18px;
+    }
+
+    .status-label {
+      margin: 0 0 8px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 5px;
+      border-radius: 999px;
+      background: #cbd5e1;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 42%;
+      border-radius: 999px;
+      background: var(--accent);
+      animation: slide-load 1.2s ease-in-out infinite;
+    }
+
+    @keyframes slide-load {
+      0% { transform: translateX(-100%); width: 45%; }
+      50% { transform: translateX(70%); width: 55%; }
+      100% { transform: translateX(240%); width: 45%; }
+    }
+
+    .status-hint {
+      margin: 10px 0 0;
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      min-height: 44px;
+      padding: 11px 18px;
+      border: none;
+      border-radius: 10px;
+      background: var(--navy);
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background-color 160ms ease;
+    }
+
+    .btn-primary:hover {
+      background: var(--navy-hover);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      min-height: 40px;
+      padding: 9px 16px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 500;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background-color 160ms ease;
+    }
+
+    .btn-secondary:hover {
+      background: #f8fafc;
+    }
+
+    .fallback-note {
+      display: none;
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .fallback-note.is-visible {
+      display: block;
+    }
+
+    .app-frame {
+      position: fixed;
+      inset: 0;
       width: 100%;
       height: 100%;
+      border: none;
       margin: 0;
       padding: 0;
-      border: none;
       background: #ffffff;
+      z-index: 10;
+    }
+
+    .floating-bar {
+      position: fixed;
+      right: 14px;
+      bottom: 14px;
+      z-index: 15;
+      display: none;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 10px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.94);
+      border: 1px solid var(--border);
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.08);
+      font-size: 12px;
+    }
+
+    .floating-bar.is-visible {
+      display: flex;
+    }
+
+    .floating-bar a,
+    .floating-bar button {
+      border: none;
+      background: transparent;
+      color: var(--navy);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 4px 6px;
+      text-decoration: none;
     }
   </style>
 </head>
-
 <body>
 
+  <!-- Halaman boot & login cepat: tampil seketika di 0 ms -->
+  <main id="boot-shell" class="boot-shell" aria-live="polite">
+    <section class="portal-card">
+      <div class="brand-row">
+        <div class="brand-icon">
+          <img src="data:image/png;base64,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" alt="Logo SIKUAT-1471">
+        </div>
+        <div>
+          <h1 class="brand-title">SIKUAT-1471</h1>
+          <p class="brand-meta">Sistem Informasi Administrasi Terpadu · BPS Kota Pekanbaru</p>
+        </div>
+      </div>
+
+      <div class="status-box">
+        <p id="status-title" class="status-label">Menyiapkan halaman login & aplikasi SIKUAT...</p>
+        <div class="progress-track" role="progressbar" aria-label="Memuat SIKUAT">
+          <div class="progress-fill"></div>
+        </div>
+        <p id="status-hint" class="status-hint">Menghubungkan ke server Google Apps Script. Jika halaman login belum muncul, gunakan tombol masuk langsung di bawah.</p>
+      </div>
+
+      <div class="actions">
+        <a id="direct-login-btn" class="btn-primary" href="https://script.google.com/macros/s/AKfycbzhxCoxyeoPnXWGRJQlNSg4TIUtNXfx2hqbYibj6bW--GNpyPddPkr-96BsNkTAD4sdDA/exec" rel="noopener noreferrer">
+          Masuk ke SIKUAT-1471 Sekarang
+        </a>
+        <button id="stay-frame-btn" type="button" class="btn-secondary">
+          Tampilkan di Halaman Ini (Iframe)
+        </button>
+      </div>
+
+      <div id="fallback-note" class="fallback-note">
+        <strong>Tips login cepat:</strong> Jika Anda belum login akun Google di browser ini, Google memblokir tampilan login di dalam iframe. Klik <strong>Masuk ke SIKUAT-1471 Sekarang</strong> untuk langsung membuka layar login Google.
+      </div>
+    </section>
+  </main>
+
   <iframe
+    id="sikuat-frame"
+    class="app-frame"
     src="https://script.google.com/macros/s/AKfycbzhxCoxyeoPnXWGRJQlNSg4TIUtNXfx2hqbYibj6bW--GNpyPddPkr-96BsNkTAD4sdDA/exec"
-    title="Aplikasi SIKUAT BPS Kota Pekanbaru"
+    title="Aplikasi SIKUAT-1471 BPS Kota Pekanbaru"
     allow="fullscreen"
-    loading="eager">
+    loading="eager"
+    referrerpolicy="no-referrer-when-downgrade">
   </iframe>
 
+  <div id="floating-bar" class="floating-bar">
+    <span>Layar putih?</span>
+    <a href="https://script.google.com/macros/s/AKfycbzhxCoxyeoPnXWGRJQlNSg4TIUtNXfx2hqbYibj6bW--GNpyPddPkr-96BsNkTAD4sdDA/exec" rel="noopener noreferrer">Buka Login Langsung</a>
+  </div>
+
+  <script>
+    (function () {
+      var timeoutMs = 2500;
+      var rememberFastMode = true;
+      var isIframeShell = false;
+      var shell = document.getElementById('boot-shell');
+      var frame = document.getElementById('sikuat-frame');
+      var fallbackNote = document.getElementById('fallback-note');
+      var statusTitle = document.getElementById('status-title');
+      var floatingBar = document.getElementById('floating-bar');
+      var stayBtn = document.getElementById('stay-frame-btn');
+      var directBtn = document.getElementById('direct-login-btn');
+      var frameLoaded = false;
+
+      if (directBtn && rememberFastMode) {
+        directBtn.addEventListener('click', function () {
+          try { localStorage.setItem('sikuat1471_fast_login', '1'); } catch (e) {}
+        });
+      }
+
+      function revealFrame() {
+        frameLoaded = true;
+        if (shell) shell.classList.add('is-hidden');
+        if (floatingBar) floatingBar.classList.add('is-visible');
+      }
+
+      if (stayBtn) {
+        stayBtn.addEventListener('click', function () {
+          try {
+            if (rememberFastMode) localStorage.setItem('sikuat1471_prefer_iframe', '1');
+          } catch (e) {}
+          revealFrame();
+        });
+      }
+
+      var preferIframe = false;
+      try {
+        preferIframe = rememberFastMode && localStorage.getItem('sikuat1471_prefer_iframe') === '1';
+      } catch (e) {}
+
+      if (frame) {
+        frame.addEventListener('load', function () {
+          if (isIframeShell || preferIframe) {
+            revealFrame();
+            return;
+          }
+          if (statusTitle) {
+            statusTitle.textContent = 'Koneksi siap — klik Masuk atau Tampilkan Iframe';
+          }
+        });
+      }
+
+      setTimeout(function () {
+        if (!frameLoaded) {
+          if (statusTitle) {
+            statusTitle.textContent = 'Server memerlukan login Google atau sedang cold-start';
+          }
+          if (fallbackNote) {
+            fallbackNote.classList.add('is-visible');
+          }
+          if (floatingBar) {
+            floatingBar.classList.add('is-visible');
+          }
+        }
+      }, timeoutMs);
+    })();
+  </script>
 </body>
 </html>
