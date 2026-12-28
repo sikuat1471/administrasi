@@ -1,319 +1,84 @@
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
-    <meta http-equiv="Pragma" content="no-cache" />
-    <meta http-equiv="Expires" content="0" />
-    <title>Cookie check</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-    <style>
-      :root {
-        color-scheme: light dark;
-      }
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SIKUAT-1471 — Mengalihkan…</title>
+<link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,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" />
+<link rel="shortcut icon" type="image/png" href="data:image/png;base64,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" />
+<script>
+(function () {
+  var BASE_PATH = '/administrasi';
+  var l = window.location;
+  var pathname = l.pathname || '/';
 
-      body {
-        font-family: 'Inter', Helvetica, Arial, sans-serif;
-        background: light-dark(#F8F8F7, #191919);
-        color: light-dark(#1f1f1f, #e3e3e3);
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        box-sizing: border-box;
-        min-height: 100vh;
-        margin: 0;
-        padding: 20px;
-        text-align: center;
-      }
-
-      .container {
-        background: light-dark(#FFFFFF, #1F1F1F);
-        padding: 32px;
-        border-radius: 16px;
-        border: 1px solid light-dark(#E2E3E4, #3E3E3E);
-        max-width: min(80%, 500px);
-        width: 100%;
-        color: light-dark(#2B2D31, #D4D4D4);
-      }
-
-      h1 {
-        font-size: 20px;
-        font-weight: 500;
-        margin-top: 1rem;
-        margin-bottom: 1rem;
-        color: light-dark(#2B2D31, #D4D4D4);
-      }
-
-      p {
-        font-size: 14px;
-        color: light-dark(#2B2D31, #D4D4D4);
-        line-height: 21px;
-        margin: 0 0 1.5rem 0;
-      }
-
-      .icon {
-        margin-bottom: 1rem;
-        line-height: 0;
-      }
-
-      .button-container {
-        display: flex;
-        justify-content: flex-end;
-        gap: 10px;
-        margin-top: 2rem;
-      }
-
-      button {
-        background-color: light-dark(#fff, #323232);
-        color: light-dark(#2B2D31, #FCFCFC);
-        border: 1px solid light-dark(#E2E3E4, #3E3E3E);
-        border-radius: 12px;
-        padding: 8px 12px;
-        font-size: 14px;
-        line-height: 21px;
-        cursor: pointer;
-        transition: background-color 0.2s;
-        font-weight: 400;
-        font-family: 'Inter', Helvetica, Arial, sans-serif;
-        width: 100%;
-      }
-
-      button:hover {
-        background-color: light-dark(#EAEAEB, #424242);
-      }
-
-      .hidden {
-        display: none;
-      }
-
-      /* Loading Spinner Animation */
-      .spinner {
-        margin: 0 auto 1.5rem auto;
-        width: 40px;
-        height: 40px;
-        border: 4px solid light-dark(#f0f0f0, #262626);
-        border-top: 4px solid light-dark(#076eff, #87a9ff); /* Blue color */
-        border-radius: 50%;
-        animation: spin 1s linear infinite;
-      }
-
-      .logo {
-        border-radius: 10px;
-        display: block;
-        margin: 0 auto 2rem auto;
-      }
-
-      .logo.hidden {
-        display: none;
-      }
-
-      @keyframes spin {
-        0% {
-          transform: rotate(0deg);
-        }
-        100% {
-          transform: rotate(360deg);
-        }
-      }
-    </style>
-  </head>
-  <body>
-    <div class="container">
-      <img
-        class="logo"
-        src="https://www.gstatic.com/images/branding/productlogos/ai_studio/v1/web-512dp/logo_ai_studio_color_1x_web_512dp.png"
-        alt="AI Studio Logo"
-        width="256"
-        height="256"
-      />
-      <div class="spinner"></div>
-      <div id="error-ui" class="hidden">
-        <div class="icon">
-          <svg
-            version="1.1"
-            xmlns="http://www.w3.org/2000/svg"
-            viewBox="0 0 24 24"
-            width="48px"
-            height="48px"
-            fill="#D73A49"
-          >
-            <path
-              d="M12,2C6.486,2,2,6.486,2,12s4.486,10,10,10s10-4.486,10-10S17.514,2,12,2z M13,17h-2v-2h2V17z M13,13h-2V7h2V13z"
-            />
-          </svg>
-        </div>
-        <div id="stepOne" class="text-container">
-          <h1>Action required to load your app</h1>
-          <p>
-            It looks like your browser is blocking a required security cookie, which is common on
-            older versions of iOS and Safari.
-          </p>
-          <div class="button-container">
-            <button id="authInSeparateWindowButton" onclick="redirectToReturnUrl(true)">Authenticate in new window</button>
-          </div>
-        </div>
-        <div id="stepTwo" class="text-container hidden">
-          <h1>Action required to load your app</h1>
-          <p>
-            It looks like your browser is blocking a required security cookie, which is common on
-            older versions of iOS and Safari.
-          </p>
-          <div class="button-container">
-            <button id="interactButton" onclick="redirectToReturnUrl(false)">Close and continue</button>
-          </div>
-        </div>
-        <div id="stepThree" class="text-container hidden">
-          <h1>Almost there!</h1>
-          <p>
-            Grant permission for the required security cookie below.
-          </p>
-          <div class="button-container">
-            <button id="grantPermissionButton" onclick="grantStorageAccess()">Grant permission</button>
-          </div>
-        </div>
-      </div>
-    </div>
-    <script>
-      const AUTH_FLOW_TEST_COOKIE_NAME = '__SECURE-aistudio_auth_flow_may_set_cookies';
-      const COOKIE_VALUE = 'true';
-
-      function getCookie(name) {
-        const cookies = document.cookie.split(';');
-        for (let i = 0; i < cookies.length; i++) {
-          let cookie = cookies[i].trim();
-          if (cookie.startsWith(name + '=')) {
-            return cookie.substring(name.length + 1);
-          }
-        }
-        return null;
-      }
-
-      function setAuthFlowTestCookie() {
-        // Set the cookie's TTL to 1 minute. This is a short lived cookie because it is only used
-        // when the user does not have an auth token or their auth token needs to be reset.
-        // Making this cookie too long-lived allows the user to get into a state where they can't
-        // mint a new auth token.
-        document.cookie = `${AUTH_FLOW_TEST_COOKIE_NAME}=${COOKIE_VALUE}; Path=/; Secure; SameSite=None; Domain=${window.location.hostname}; Partitioned; Max-Age=60;`;
-      }
-
-      /**
-       * Returns true if the test cookie is set, false otherwise.
-       */
-      function authFlowTestCookieIsSet() {
-        return getCookie(AUTH_FLOW_TEST_COOKIE_NAME) === COOKIE_VALUE;
-      }
-
-      /**
-       * Returns the return_url query param as a URL if it has the same scheme and origin as this
-       * page, or null otherwise. The auth script only sends users here with a return url on the
-       * applet's own origin, so any other url (another site, or a scheme such as javascript:,
-       * data: or blob:) is rejected.
-       */
-      function getSameOriginReturnUrl() {
-        const returnUrlStr = new URLSearchParams(window.location.search).get('return_url');
-        if (!returnUrlStr) {
-          return null;
-        }
-        let returnUrl;
-        try {
-          returnUrl = new URL(returnUrlStr);
-        } catch (err) {
-          return null;
-        }
-        if (
-          returnUrl.protocol !== window.location.protocol ||
-          returnUrl.origin !== window.location.origin
-        ) {
-          return null;
-        }
-        return returnUrl;
-      }
-
-      /**
-       * Redirects to the return url. If autoClose is true, then the return url will be opened in a
-       * new window, and it will be closed automatically when the page loads.
-       * Options:
-       *   storageAccessGranted: if true, appends __storage_access_granted=1 to
-       *   the return url so the Lua auth script can set the test cookie
-       *   server-side (needed for Safari/iOS where document.cookie is blocked).
-       */
-      async function redirectToReturnUrl(autoClose, storageAccessGranted = false) {
-        const returnUrl = getSameOriginReturnUrl();
-        if (!returnUrl) {
-          console.error('Return URL blocked: it must be on the same origin as this page');
-          return;
-        }
-
-        if (storageAccessGranted) {
-          returnUrl.searchParams.set('__storage_access_granted', '1');
-        }
-
-        if (autoClose) {
-          returnUrl.searchParams.set('__auto_close', '1');
-          const url = new URL(window.location.href);
-          url.searchParams.set('return_url', returnUrl.toString());
-          // Land on the cookie check page first, so the user can interact with it before proceeding
-          // to the return url where cookies can be set.
-          window.open(url.toString(), '_blank');
-          const hasAccess = await document.hasStorageAccess();
-          document.querySelector('#stepOne').classList.add('hidden');
-          if (!hasAccess) {
-            document.querySelector('#stepThree').classList.remove('hidden');
-          } else {
-            window.location.reload();
-          }
-        } else {
-          window.location.href = returnUrl.toString();
-        }
-      }
-
-      /**
-       * Grants the browser permission to set cookies. If successful, then it redirects to the
-       * return url.
-       */
-      async function grantStorageAccess() {
-        try {
-          await document.requestStorageAccess();
-          // Recent Safari/iOS versions block document.cookie entirely in
-          // cross-site iframes, even after requestStorageAccess(). Only
-          // server-side Set-Cookie headers work. Signal to the Lua auth script
-          // via query param so it can set the test cookie server-side.
-          redirectToReturnUrl(false, /* storageAccessGranted= */ true);
-        } catch (err) {
-          console.log('error after button click: ', err);
-        }
-      }
-
-      /**
-       * Verifies that the browser can set cookies. If it can, then it redirects to the return url.
-       * If it can't, then it shows the error UI.
-       */
-      function verifyCanSetCookies() {
-        setAuthFlowTestCookie();
-        if (authFlowTestCookieIsSet()) {
-          // Check if we are on the auto-close flow, and if so show the interact button.
-          const returnUrl = getSameOriginReturnUrl();
-          const autoClose = returnUrl !== null && returnUrl.searchParams.has('__auto_close');
-          if (autoClose) {
-            document.querySelector('#stepOne').classList.add('hidden');
-            document.querySelector('#stepTwo').classList.remove('hidden');
-          } else {
-            redirectToReturnUrl(false);
-            return;
-          }
-        }
-        // The cookie could not be set, so initiate the recovery flow.
-        document.querySelector('.logo').classList.add('hidden');
-        document.querySelector('.spinner').classList.add('hidden');
-        document.querySelector('#error-ui').classList.remove('hidden');
-      }
-
-      // Start the cookie verification process.
-      verifyCanSetCookies();
-    </script>
-  </body>
+  // Tangani semua sub-rute di bawah /administrasi/... agar tidak muncul error 404 di GitHub Pages
+  if (pathname === BASE_PATH || pathname.indexOf(BASE_PATH + '/') === 0) {
+    var subPath = pathname.slice(BASE_PATH.length).replace(/^\/+|\/+$/g, '').replace(/\/+/g, '/');
+    var search = l.search ? l.search.slice(1) : '';
+    var target = l.protocol + '//' + l.host + BASE_PATH + '/';
+    if (subPath) {
+      target += '?route=' + encodeURIComponent(subPath) + (search ? '&' + search : '');
+    } else if (search) {
+      target += '?' + search;
+    }
+    if (l.hash) target += l.hash;
+    l.replace(target);
+  }
+})();
+</script>
+<style>
+* { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background: #f4f7fb;
+  color: #1e293b;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.card {
+  background: #ffffff;
+  border: 1px solid #dce7f2;
+  border-radius: 16px;
+  padding: 32px 28px;
+  max-width: 440px;
+  width: calc(100% - 32px);
+  text-align: center;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+}
+h1 {
+  margin: 0 0 8px;
+  font-size: 20px;
+  color: #0b4f8c;
+}
+p {
+  margin: 0 0 20px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #475569;
+}
+a {
+  display: inline-block;
+  padding: 10px 20px;
+  border-radius: 10px;
+  background: #0b4f8c;
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+}
+a:hover { background: #093d6d; }
+</style>
+<script src="/_aistudio-iframe.js?v=b4dec409"></script></head>
+<body>
+  <div class="card">
+    <h1>Halaman Tidak Ditemukan</h1>
+    <p>Alamat yang Anda buka tidak tersedia atau sedang dialihkan ke portal SIKUAT-1471 BPS Kota Pekanbaru.</p>
+    <a href="/administrasi/">Kembali ke SIKUAT-1471</a>
+  </div>
+</body>
 </html>
