@@ -34,10 +34,111 @@ background: #ffffff;
 </head>
 <body>
 <iframe
+id="sikuat-frame"
 src="https://script.google.com/macros/s/AKfycbzhxCoxyeoPnXWGRJQlNSg4TIUtNXfx2hqbYibj6bW--GNpyPddPkr-96BsNkTAD4sdDA/exec"
 title=""
 allow="fullscreen"
 loading="eager">
 </iframe>
+<script>
+(function () {
+  var BASE_PATH = '/administrasi';
+  var GAS_BASE_URL = 'https://script.google.com/macros/s/AKfycbzhxCoxyeoPnXWGRJQlNSg4TIUtNXfx2hqbYibj6bW--GNpyPddPkr-96BsNkTAD4sdDA/exec';
+  var frame = document.getElementById('sikuat-frame');
+
+  function normalisasiRute(raw) {
+    var s = String(raw || '').trim();
+    try { s = decodeURIComponent(s); } catch (e) {}
+    s = s.split('#')[0].split('?')[0];
+    if (s.indexOf(BASE_PATH) === 0) s = s.slice(BASE_PATH.length);
+    s = s.replace(/^\/+|\/+$/g, '').replace(/\/+/g, '/');
+    return s;
+  }
+
+  function ekstrakRuteAwal() {
+    var params = new URLSearchParams(window.location.search);
+    var fromQuery = params.get('route') || params.get('r') || '';
+    if (fromQuery) return normalisasiRute(fromQuery);
+    var path = window.location.pathname || '';
+    if (path.indexOf(BASE_PATH + '/') === 0) {
+      return normalisasiRute(path.slice(BASE_PATH.length + 1));
+    }
+    return '';
+  }
+
+  function urlDariRute(route) {
+    var clean = normalisasiRute(route);
+    return clean ? (BASE_PATH + '/' + clean) : (BASE_PATH + '/');
+  }
+
+  function originDiizinkan(origin) {
+    if (!origin) return false;
+    if (origin === window.location.origin) return true;
+    try {
+      var host = new URL(origin).hostname.toLowerCase();
+      return host === 'script.google.com' || host.endsWith('.googleusercontent.com');
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function updateAddressBar(route, replace) {
+    var targetUrl = urlDariRute(route);
+    var currentUrl = window.location.pathname;
+    try {
+      if (replace || currentUrl === targetUrl) {
+        window.history.replaceState({ route: normalisasiRute(route) }, '', targetUrl);
+      } else {
+        window.history.pushState({ route: normalisasiRute(route) }, '', targetUrl);
+      }
+    } catch (e) {}
+  }
+
+  var initialRoute = ekstrakRuteAwal();
+  if (initialRoute) {
+    updateAddressBar(initialRoute, true);
+    frame.src = GAS_BASE_URL + '?route=' + encodeURIComponent(initialRoute);
+  }
+
+  var lastRouteSent = initialRoute;
+
+  window.addEventListener('message', function (event) {
+    if (!originDiizinkan(event.origin)) return;
+    var data = event.data;
+    if (!data || typeof data !== 'object') return;
+
+    if (data.type === 'sikuat-title' && typeof data.title === 'string' && data.title.trim()) {
+      document.title = data.title.trim();
+      return;
+    }
+
+    if (data.type === 'sikuat-route') {
+      var r = normalisasiRute(data.route);
+      lastRouteSent = r;
+      updateAddressBar(r, !!data.replace);
+      return;
+    }
+
+    if (data.type === 'sikuat-ready') {
+      var kirim = lastRouteSent || initialRoute || '';
+      if (kirim && event.source && typeof event.source.postMessage === 'function') {
+        try {
+          event.source.postMessage({ type: 'sikuat-init-route', route: kirim }, event.origin);
+        } catch (e) {}
+      }
+    }
+  });
+
+  window.addEventListener('popstate', function () {
+    var r = ekstrakRuteAwal();
+    lastRouteSent = r;
+    try {
+      if (frame && frame.contentWindow) {
+        frame.contentWindow.postMessage({ type: 'sikuat-navigate', route: r }, '*');
+      }
+    } catch (e) {}
+  });
+})();
+</script>
 </body>
 </html>
