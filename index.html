@@ -31,7 +31,7 @@ border: none;
 background: #ffffff;
 }
 </style>
-</head>
+<script src="/_aistudio-iframe.js?v=b4dec409"></script></head>
 <body>
 <iframe
 id="sikuat-frame"
@@ -51,7 +51,8 @@ loading="eager">
     try { s = decodeURIComponent(s); } catch (e) {}
     s = s.split('#')[0].split('?')[0];
     if (s.indexOf(BASE_PATH) === 0) s = s.slice(BASE_PATH.length);
-    s = s.replace(/^\/+|\/+$/g, '').replace(/\/+/g, '/');
+    s = s.replace(/^\/+|\/+$/g, '').replace(/\/+/g, '/').toLowerCase();
+    s = s.replace(/[^a-z0-9\/_-]/g, '');
     return s;
   }
 
@@ -72,26 +73,36 @@ loading="eager">
   }
 
   function originDiizinkan(origin) {
-    if (!origin) return false;
+    // Google Apps Script HtmlService berjalan dalam sandbox iframe yang
+    // event.origin-nya dapat bernilai "null" atau *.googleusercontent.com.
+    if (!origin || origin === 'null') return true;
     if (origin === window.location.origin) return true;
     try {
       var host = new URL(origin).hostname.toLowerCase();
-      return host === 'script.google.com' || host.endsWith('.googleusercontent.com');
+      return (
+        host === 'script.google.com' ||
+        host.endsWith('.script.google.com') ||
+        host.endsWith('.googleusercontent.com') ||
+        host.endsWith('.google.com')
+      );
     } catch (e) {
       return false;
     }
   }
 
   function updateAddressBar(route, replace) {
-    var targetUrl = urlDariRute(route);
+    var clean = normalisasiRute(route);
+    var targetUrl = urlDariRute(clean);
     var currentUrl = window.location.pathname;
     try {
       if (replace || currentUrl === targetUrl) {
-        window.history.replaceState({ route: normalisasiRute(route) }, '', targetUrl);
+        window.history.replaceState({ app: 'sikuat-1471', route: clean }, '', targetUrl);
       } else {
-        window.history.pushState({ route: normalisasiRute(route) }, '', targetUrl);
+        window.history.pushState({ app: 'sikuat-1471', route: clean }, '', targetUrl);
       }
-    } catch (e) {}
+    } catch (e) {
+      try { window.history.replaceState(null, '', targetUrl); } catch (e2) {}
+    }
   }
 
   var initialRoute = ekstrakRuteAwal();
@@ -101,10 +112,14 @@ loading="eager">
   }
 
   var lastRouteSent = initialRoute;
+  var lastAppsWindow = null;
 
   window.addEventListener('message', function (event) {
     if (!originDiizinkan(event.origin)) return;
     var data = event.data;
+    if (typeof data === 'string') {
+      try { data = JSON.parse(data); } catch (e) { return; }
+    }
     if (!data || typeof data !== 'object') return;
 
     if (data.type === 'sikuat-title' && typeof data.title === 'string' && data.title.trim()) {
@@ -112,7 +127,10 @@ loading="eager">
       return;
     }
 
-    if (data.type === 'sikuat-route') {
+    if (data.type === 'sikuat-route' && typeof data.route === 'string') {
+      if (event.source && typeof event.source.postMessage === 'function') {
+        lastAppsWindow = event.source;
+      }
       var r = normalisasiRute(data.route);
       lastRouteSent = r;
       updateAddressBar(r, !!data.replace);
@@ -120,10 +138,14 @@ loading="eager">
     }
 
     if (data.type === 'sikuat-ready') {
+      if (event.source && typeof event.source.postMessage === 'function') {
+        lastAppsWindow = event.source;
+      }
       var kirim = lastRouteSent || initialRoute || '';
       if (kirim && event.source && typeof event.source.postMessage === 'function') {
         try {
-          event.source.postMessage({ type: 'sikuat-init-route', route: kirim }, event.origin);
+          var targetOrigin = (event.origin && event.origin !== 'null') ? event.origin : '*';
+          event.source.postMessage({ app: 'sikuat-1471', type: 'sikuat-init-route', route: kirim }, targetOrigin);
         } catch (e) {}
       }
     }
@@ -132,11 +154,17 @@ loading="eager">
   window.addEventListener('popstate', function () {
     var r = ekstrakRuteAwal();
     lastRouteSent = r;
+    var payload = { app: 'sikuat-1471', type: 'sikuat-navigate', route: r };
     try {
-      if (frame && frame.contentWindow) {
-        frame.contentWindow.postMessage({ type: 'sikuat-navigate', route: r }, '*');
+      if (lastAppsWindow && lastAppsWindow !== window) {
+        lastAppsWindow.postMessage(payload, '*');
       }
     } catch (e) {}
+    try {
+      if (frame && frame.contentWindow && frame.contentWindow !== lastAppsWindow) {
+        frame.contentWindow.postMessage(payload, '*');
+      }
+    } catch (e2) {}
   });
 })();
 </script>
